@@ -25,5 +25,24 @@ set arp.spoof.targets 192.168.1.8, 192.168.1.1
 set arp.spoof.fullduplex true
 arp.spoof on
 
-#Author
+### 3. Analysis & Verification
+The attack was verified via Wireshark by observing[cite: 1]:
+
+. Gratuitous ARP Replies: Unsolicited "is-at" packets sent to targets[cite: 1].
+
+. Duplicate IP Detection: Wireshark alerts showing multiple IPs mapped to the Attacker's MAC[cite: 1].
+
+. mDNS Sniffing: Interception of private service discovery queries[cite: 1].
+
+### Mitigation & Defense
+
+To defend against these vectors, the following remediations are recommended:
+
+. Dynamic ARP Inspection (DAI): Switch-level security to drop invalid ARP mappings.
+
+. VPN & Encryption: Ensuring end-to-end encryption so intercepted data is unreadable.
+
+. Static ARP Mapping: Hard-coding MAC addresses for critical infrastructure.
+
+### Author
 Nweke Chigozie
